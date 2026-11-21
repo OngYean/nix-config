@@ -43,6 +43,12 @@ in
   # Absolutely proprietary
   nixpkgs.config.allowUnfree = true;
 
+  boot.kernelParams = [
+    "retbleed=off"
+    "mds=off"
+    "mmio_stale_data=off"
+  ];
+
   # Automatically switch USB Wi-Fi adapter to network mode from CD-ROM mode
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0bda", ATTR{idProduct}=="1a2b", RUN+="${pkgs.usb-modeswitch}/bin/usb_modeswitch -K -v 0bda -p 1a2b"
