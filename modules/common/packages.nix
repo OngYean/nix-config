@@ -7,5 +7,6 @@
     psmisc
     lsof
     fastfetch
+    usbutils
   ];
 }
