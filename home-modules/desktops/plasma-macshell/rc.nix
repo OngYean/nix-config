@@ -530,7 +530,7 @@
       kwinrc.Effect-blurplus.BlurMatching = true;
       kwinrc.Effect-blurplus.BlurNonMatching = false;
       kwinrc.Effect-blurplus.BlurStrength = 4;
-      kwinrc.Effect-blurplus.BottomCornerRadius = 16;
+      kwinrc.Effect-blurplus.BottomCornerRadius = 20;
       kwinrc.Effect-blurplus.DecorWindowClasses = "quickshell";
       kwinrc.Effect-blurplus.DecorationBlurStrength = 4;
       kwinrc.Effect-blurplus.DockBlurFinetune = 0;
@@ -544,7 +544,7 @@
       kwinrc.Effect-blurplus.RimAdaptMultiplier = 18;
       kwinrc.Effect-blurplus.RimWidth = 14;
       kwinrc.Effect-blurplus.RoundCornersOfMaximizedWindows = true;
-      kwinrc.Effect-blurplus.TopCornerRadius = 16;
+      kwinrc.Effect-blurplus.TopCornerRadius = 20;
       kwinrc.Effect-blurplus.WindowClasses = "quickshell";
       kwinrc.Effect-magiclamp.AnimationDuration = 350;
       kwinrc.Effect-overview.BorderActivate = 9;
@@ -553,7 +553,7 @@
       kwinrc."Round-Corners".DisableOutlineTile = false;
       kwinrc."Round-Corners".DisableRoundMaximize = false;
       kwinrc."Round-Corners".DisableRoundTile = false;
-      kwinrc."Round-Corners".InactiveCornerRadius = 24;
+      kwinrc."Round-Corners".InactiveCornerRadius = 20;
       kwinrc."Round-Corners".InactiveOuterOutlineThickness = 0.75;
       kwinrc."Round-Corners".InactiveOutlineThickness = 0;
       kwinrc."Round-Corners".InactiveSecondOutlineThickness = 0;
@@ -563,7 +563,7 @@
       kwinrc."Round-Corners".OuterOutlineThickness = 0.75;
       kwinrc."Round-Corners".OutlineThickness = 0;
       kwinrc."Round-Corners".SecondOutlineThickness = 0;
-      kwinrc."Round-Corners".Size = 24;
+      kwinrc."Round-Corners".Size = 20;
       kwinrc."Round-Corners".UseSquircleShape = false;
       kwinrc.Plugins."[Tiling][1e786a63-2885-4ffa-82c1-57731b38f936][]" = "";
       kwinrc.Plugins.blurEnabled = false;

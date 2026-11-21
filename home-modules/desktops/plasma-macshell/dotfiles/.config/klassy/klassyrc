@@ -87,7 +87,7 @@ DrawTitleBarSeparator=false
 IconSize=IconSmall
 MatchTitleBarToApplicationColor=true
 SystemIconSize=SystemIcon18
-WindowCornerRadius=16
+WindowCornerRadius=20
 
 [WindowOutlineStyle]
 LockWindowOutlineStyleActiveInactive=true
