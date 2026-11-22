@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   # Session variables that hint (or force) the use of Wayland
@@ -9,4 +9,9 @@
     SDL_VIDEO_DRIVER = "wayland";
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
   };
+
+  home.packages = with pkgs; [
+    wl-clipboard
+    cliphist
+  ];
 }
