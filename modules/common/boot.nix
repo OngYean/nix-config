@@ -1,9 +1,6 @@
 { pkgs, ... }:
 
 {
-  #nix.settings.substituters = [ "https://attic.xuyh0120.win/lantian" ];
-  #nix.settings.trusted-public-keys = [ "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=" ];
-
   boot = {
     # Use systemd-boot as the boot loader
     loader = {
@@ -14,7 +11,12 @@
 
     # Uncomment this for mainstream Linux kernel
     # kernelPackages = pkgs.linuxPackages_latest;
-    kernelPackages = pkgs.linuxPackages_cachyos;
+
+    # Uncomment this for CachyOS's Linux kernel from chaotic nyx
+    # kernelPackages = pkgs.linuxPackages_cachyos;
+
+    # Uncomment this for CachyOS's Linux kernel from nix-cachyos-kernel
+    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-x86_64-v3;
 
     consoleLogLevel = 0;
     kernelParams = [
@@ -27,7 +29,7 @@
     # Plymouth boot screen
     plymouth = {
       enable = true;
-      themePackages = [ (pkgs.callPackage ../../pkgs/darwin-plymouth {}) ];
+      themePackages = [ (pkgs.callPackage ../../pkgs/darwin-plymouth { }) ];
       theme = "darwin";
     };
   };

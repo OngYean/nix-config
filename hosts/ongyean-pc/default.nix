@@ -1,7 +1,7 @@
 # Host: ongyean-pc
 # The LUKS2 container should be named "nixos"
 # and the boot partition should be labelled "boot"
-{ lib, pkgs, inputs, ... }:
+{ lib, pkgs, ... }:
 
 let
   nfsMountOptions = [
@@ -23,7 +23,6 @@ let
 in
 {
   imports = [
-    ../../modules/common
     ../../modules/ddcutil.nix
     ../../modules/gaming.nix
     ../../modules/kde-file-management.nix
@@ -35,7 +34,6 @@ in
     ../../modules/hardware/nvidia.nix
     ../../users/ongyean
     ./hardware-configuration.nix
-    inputs.chaotic.nixosModules.default
   ];
 
   networking.hostName = "ongyean-pc";

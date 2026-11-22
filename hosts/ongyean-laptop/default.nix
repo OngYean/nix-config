@@ -1,11 +1,10 @@
 # Host: ongyean-laptop
 # The LUKS2 container should be named "nixos"
 # and the boot partition should be labelled "boot"
-{ lib, inputs, ... }:
+{ lib, ... }:
 
 {
   imports = [
-    ../../modules/common
     ../../modules/ddcutil.nix
     ../../modules/gaming.nix
     ../../modules/kde-file-management.nix
@@ -20,7 +19,6 @@
     ../../modules/hardware/nvidia-prime.nix
     ../../users/ongyean
     ./hardware-configuration.nix
-    inputs.chaotic.nixosModules.default
   ];
 
   networking.hostName = "ongyean-laptop";

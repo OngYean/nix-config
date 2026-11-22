@@ -10,6 +10,7 @@
     plasma-manager.inputs.home-manager.follows = "home-manager";
 
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     lanzaboote.url = "github:nix-community/lanzaboote/v1.1.0";
     lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
@@ -27,26 +28,33 @@
       home-manager,
       plasma-manager,
       chaotic,
+      nix-cachyos-kernel,
       lanzaboote,
       kwin-effects-glass,
       macshell-kwin,
       ...
     }:
+    let
+      commonModules = [
+        ./modules/common
+        ./home-modules/common
+      ];
+    in
     {
       nixosConfigurations."ongyean-laptop" = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/ongyean-laptop
-          ./home-modules/common
-        ];
+        ]
+        ++ commonModules;
       };
 
       nixosConfigurations."ongyean-pc" = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/ongyean-pc
-          ./home-modules/common
-        ];
+        ]
+        ++ commonModules;
       };
     };
 }
