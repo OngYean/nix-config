@@ -44,9 +44,9 @@ in
       name = "umu-genshin";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/Unlocker/unlockfps_nc.exe";
       env = {
-        UMU_USE_STEAM=1;
-        PROTON_ENABLE_WAYLAND=1;
-        PROTON_DXVK_GPLASYNC=1;
+        UMU_USE_STEAM = 1;
+        PROTON_ENABLE_WAYLAND = 1;
+        PROTON_DXVK_GPLASYNC = 1;
       };
     })
 
@@ -55,8 +55,8 @@ in
       gameid = "umu-genshin";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/HoYoPlay/launcher.exe";
       env = {
-        UMU_USE_STEAM=1;
-        PROTON_DXVK_GPLASYNC=1;
+        UMU_USE_STEAM = 1;
+        PROTON_DXVK_GPLASYNC = 1;
       };
     })
 
@@ -64,9 +64,9 @@ in
       name = "umu-zenlesszonezero";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/HoYoPlay/games/ZenlessZoneZero Game/ZenlessZoneZero.exe";
       env = {
-        UMU_USE_STEAM=1;
-        PROTON_ENABLE_WAYLAND=1;
-        PROTON_DXVK_GPLASYNC=1;
+        UMU_USE_STEAM = 1;
+        PROTON_ENABLE_WAYLAND = 1;
+        PROTON_DXVK_GPLASYNC = 1;
       };
     })
 
@@ -75,8 +75,8 @@ in
       gameid = "umu-zenlesszonezero";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/HoYoPlay/launcher.exe";
       env = {
-        UMU_USE_STEAM=1;
-        PROTON_DXVK_GPLASYNC=1;
+        UMU_USE_STEAM = 1;
+        PROTON_DXVK_GPLASYNC = 1;
       };
     })
 
@@ -84,8 +84,8 @@ in
       name = "umu-starrail";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/HoYoPlay/games/Star Rail Games/StarRail.exe";
       env = {
-        PROTON_ENABLE_WAYLAND=1;
-        PROTON_DXVK_GPLASYNC=1;
+        PROTON_ENABLE_WAYLAND = 1;
+        PROTON_DXVK_GPLASYNC = 1;
       };
     })
 
@@ -94,7 +94,7 @@ in
       gameid = "umu-starrail";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/HoYoPlay/launcher.exe";
       env = {
-        PROTON_DXVK_GPLASYNC=1;
+        PROTON_DXVK_GPLASYNC = 1;
       };
     })
 
@@ -102,10 +102,11 @@ in
       name = "umu-nte";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/Neverness To Everness/NTEGlobalLauncher.exe";
       env = {
-        PROTON_ENABLE_WAYLAND=1;
-        PROTON_DXVK_GPLASYNC=1; # Active when run with DX11
-        VKD3D_CONFIG="force_static_cbv"; # Active when run with DX12
-      } // shaderCacheVariables;
+        PROTON_ENABLE_WAYLAND = 1;
+        PROTON_DXVK_GPLASYNC = 1; # Active when run with DX11
+        VKD3D_CONFIG = "force_static_cbv"; # Active when run with DX12
+      }
+      // shaderCacheVariables;
     })
 
     (mkProtonGame {
@@ -114,8 +115,8 @@ in
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/Neverness To Everness/NTEGlobalLauncher.exe";
       wrapperCmd = "${pkgs.gamemode}/bin/gamemoderun ${pkgs.gamescope}/bin/gamescope -W 1920 -H 1080 -f --mangoapp --force-grab-cursor --";
       env = {
-        PROTON_DXVK_GPLASYNC=1; # Active when run with DX11
-        VKD3D_CONFIG="force_static_cbv"; # Active when run with DX12
+        PROTON_DXVK_GPLASYNC = 1; # Active when run with DX11
+        VKD3D_CONFIG = "force_static_cbv"; # Active when run with DX12
       };
     })
 
@@ -123,8 +124,18 @@ in
       name = "umu-endfield";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/GRYPHLINK/Launcher.exe";
       env = {
-        PROTON_ENABLE_WAYLAND=1;
-        PROTON_DXVK_GPLASYNC=1; # Active when run with DX11
+        PROTON_ENABLE_WAYLAND = 1;
+        PROTON_DXVK_GPLASYNC = 1; # Active when run with DX11
+      };
+    })
+
+    (mkProtonGame {
+      name = "umu-endfield-gamescope";
+      gameid = "umu-endfield";
+      exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/GRYPHLINK/Launcher.exe";
+      wrapperCmd = "${pkgs.gamemode}/bin/gamemoderun ${pkgs.gamescope}/bin/gamescope -W 1920 -H 1080 -f --mangoapp --force-grab-cursor --";
+      env = {
+        PROTON_DXVK_GPLASYNC = 1; # Active when run with DX11
       };
     })
   ];
@@ -154,7 +165,7 @@ in
       settings = {
         StartupWMClass = "steam_app_zenlesszonezero";
       };
-       actions."open-launcher" = {
+      actions."open-launcher" = {
         name = "Open Launcher";
         exec = "umu-zenlesszonezero-launcher";
         icon = "zenless-zone-zero";
@@ -200,6 +211,12 @@ in
       categories = [ "Game" ];
       settings = {
         StartupWMClass = "steam_app_endfield";
+      };
+
+      actions."launch-gamescope" = {
+        name = "Launch via gamescope";
+        exec = "umu-endfield-gamescope";
+        icon = "arknights-endfield";
       };
     };
   };
