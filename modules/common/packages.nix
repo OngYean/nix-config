@@ -8,5 +8,6 @@
     lsof
     fastfetch
     usbutils
+    pciutils
   ];
 }
