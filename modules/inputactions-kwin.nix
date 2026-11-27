@@ -14,7 +14,7 @@
     inputs.inputactions-overlay.packages.${pkgs.system}.default
   ];
 
-  environment.etc."inputactions-kwin/config.yaml".text = ''
+  environment.etc."inputactions/config.yaml".text = ''
     touchpad:
       gestures:
         - type: swipe
