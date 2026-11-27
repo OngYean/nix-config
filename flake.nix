@@ -10,6 +10,7 @@
     plasma-manager.inputs.home-manager.follows = "home-manager";
 
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     lanzaboote.url = "github:nix-community/lanzaboote/v1.1.0";
@@ -20,6 +21,13 @@
 
     macshell-kwin.url = "github:OngYean/MacShell-KWin/pending-test";
     macshell-kwin.inputs.nixpkgs.follows = "nixpkgs";
+
+    inputactions-ctl.url = "git+https://github.com/InputActions/ctl?submodules=1";
+    inputactions-ctl.inputs.nixpkgs.follows = "nixpkgs";
+    inputactions-kwin.url = "git+https://github.com/InputActions/kwin?submodules=1";
+    inputactions-kwin.inputs.nixpkgs.follows = "nixpkgs";
+    inputactions-overlay.url = "git+https://github.com/InputActions/overlay?submodules=1";
+    inputactions-overlay.inputs.nixpkgs.follows = "nixpkgs";
   };
   outputs =
     inputs@{

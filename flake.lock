@@ -7,11 +7,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795569642,
-        "narHash": "sha256-JoXeCgZNHTUCnUTbf5akQSia1Kzlx5ROrnao3+vFXDk=",
+        "lastModified": 1795789042,
+        "narHash": "sha256-8Y4AfHkMHNVkNNjsPVAabkmuZ48f1nulAA51yYRokVI=",
         "owner": "chaotic-cx",
         "repo": "nyx",
-        "rev": "b3c9b4ec146cad5d70688c9a2077b13c4b3505dc",
+        "rev": "631a9a9088e79b6bce4a5f30b683a6fd30ba8bd0",
         "type": "github"
       },
       "original": {
@@ -130,11 +130,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795366757,
-        "narHash": "sha256-Tp4Kh4R7ID1f2mMCDlb2PiFQ/DZZsnXB2u2juWN+TT4=",
+        "lastModified": 1795748630,
+        "narHash": "sha256-J1iQ1QMnkFwZFXnlPt2t3Qx7TsGjw08/0L3QMqNt+Wg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "3b8140d21fa0a70b1b38c2ed29853dfe686234a6",
+        "rev": "54f903fdaaf5d5720ed36706fe75332af69eb793",
         "type": "github"
       },
       "original": {
@@ -150,17 +150,83 @@
         ]
       },
       "locked": {
-        "lastModified": 1795534022,
-        "narHash": "sha256-xkRZ+PcPWaAyf9YrEBszYD5w2S6/Ac2tIfsufzd4dEQ=",
+        "lastModified": 1795748630,
+        "narHash": "sha256-J1iQ1QMnkFwZFXnlPt2t3Qx7TsGjw08/0L3QMqNt+Wg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b56bcd042b5e69ad188eca20d9bec1bfbf3dd453",
+        "rev": "54f903fdaaf5d5720ed36706fe75332af69eb793",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
         "type": "github"
+      }
+    },
+    "inputactions-ctl": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1790265237,
+        "narHash": "sha256-d7YovS2tbB9Ms5KN2BEI3PxyBLijOv1bwdSM2nKoTQQ=",
+        "ref": "refs/heads/main",
+        "rev": "cad24c6700e72794e4b9589d1eac2a81e0481b44",
+        "revCount": 11,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/InputActions/ctl"
+      },
+      "original": {
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/InputActions/ctl"
+      }
+    },
+    "inputactions-kwin": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792308134,
+        "narHash": "sha256-4WgbVFF9O08Ny79y1pInApQ2HaA/W8hNOY7KZfEr+R0=",
+        "ref": "refs/heads/main",
+        "rev": "701cb288a9875076c1aed9abf8fd0b2ca088be3f",
+        "revCount": 69,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/InputActions/kwin"
+      },
+      "original": {
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/InputActions/kwin"
+      }
+    },
+    "inputactions-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792248839,
+        "narHash": "sha256-iJ7FHyPp51b+gG6m5quaL7jlorygIkfp8tfF/8dIIHM=",
+        "ref": "refs/heads/main",
+        "rev": "7e5e1a971f5edc1619e2df9cbf311b9762f16a03",
+        "revCount": 13,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/InputActions/overlay"
+      },
+      "original": {
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/InputActions/overlay"
       }
     },
     "kwin-effects-glass": {
@@ -235,11 +301,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1795570543,
-        "narHash": "sha256-fzTG9H+M/Ct2qyiFHZAYOHb8n2G4CSCHf3tv1fCRYfg=",
+        "lastModified": 1795741760,
+        "narHash": "sha256-HlnL2pmxTSz/ql/1AGsHhiP5Rdj26QSsI4kcm6BxAMw=",
         "owner": "xddxdd",
         "repo": "nix-cachyos-kernel",
-        "rev": "7c2981ca35651aa3aae60531a9c605a3750cc889",
+        "rev": "2294a3b7da84c589792b586e66d9989400977977",
         "type": "github"
       },
       "original": {
@@ -279,11 +345,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795527036,
-        "narHash": "sha256-WZlzRIaJiOiJFIKEFydRWbX9380QxIaYRAAAf3Rl49w=",
+        "lastModified": 1795713569,
+        "narHash": "sha256-I0H06mgyqmKSDgT38iT09G4O5tmnCRiYhhQNNNgONg0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "52a93865f031ba894c0d19121dda6b75c0f2b2b8",
+        "rev": "171cb8d3b7fb1dfee5d7d4e11db06bd42201653f",
         "type": "github"
       },
       "original": {
@@ -359,6 +425,9 @@
       "inputs": {
         "chaotic": "chaotic",
         "home-manager": "home-manager_2",
+        "inputactions-ctl": "inputactions-ctl",
+        "inputactions-kwin": "inputactions-kwin",
+        "inputactions-overlay": "inputactions-overlay",
         "kwin-effects-glass": "kwin-effects-glass",
         "lanzaboote": "lanzaboote",
         "macshell-kwin": "macshell-kwin",

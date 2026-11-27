@@ -571,6 +571,11 @@
       kwinrc.Plugins.magiclampEnabled = true;
       kwinrc.Plugins.padding = 4;
       kwinrc.Plugins.squashEnabled = false;
+
+      # This section enables touchpad gestures and disable three-finger pinch zoom
+      kwinrc.Plugins.zoomEnabled = false;
+      kwinrc.Plugins.kwin_gesturesEnabled = true;
+
       kwinrc.Plugins.tiles = "{\"layoutDirection\":\"horizontal\",\"tiles\":[{\"width\":0.25},{\"width\":0.5},{\"width\":0.25}]}";
       kwinrc."Tiling/1e786a63-2885-4ffa-82c1-57731b38f936/8ee4ecf8-cc64-491f-8b92-d9f2893b4480".padding =
         4;
