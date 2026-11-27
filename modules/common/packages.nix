@@ -9,5 +9,10 @@
     fastfetch
     usbutils
     pciutils
+    restic
+    rclone
+    (pkgs.writeShellScriptBin "fusermount" ''exec /run/wrappers/bin/fusermount3 "$@"'')
   ];
+
+  programs.fuse.enable = true;
 }
