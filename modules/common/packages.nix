@@ -9,5 +9,6 @@
     fastfetch
     usbutils
     pciutils
+    smartmontools
   ];
 }
