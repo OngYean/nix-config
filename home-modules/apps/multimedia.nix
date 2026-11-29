@@ -22,5 +22,6 @@
   # Set Koko as the default image viewer in MIME
   xdg.mimeApps.defaultApplications = {
     "image/*" = "org.kde.koko.desktop";
+    "video/*" = "vlc.desktop";
   };
 }
