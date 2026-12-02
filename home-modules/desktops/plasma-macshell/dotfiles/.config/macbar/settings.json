@@ -164,5 +164,6 @@
   "tpNatural": true,
   "tpTap": true,
   "tpDwt": true,
-  "tpScroll": 0.7
+  "tpScroll": 0.7,
+  "invertWidgetScroll": true
 }

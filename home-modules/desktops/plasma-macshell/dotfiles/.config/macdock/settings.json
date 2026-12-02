@@ -3,6 +3,7 @@
   "settingsEnabled": true,
   "desktopIcons": true,
   "desktopIconSize": 48,
+  "desktopPeek": true,
   "iconSize": 55,
   "magnification": 1.7,
   "magnificationEnabled": true,
