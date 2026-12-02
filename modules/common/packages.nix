@@ -10,6 +10,7 @@
     usbutils
     pciutils
     smartmontools
+    btrfs-progs
     restic
     rclone
     (pkgs.writeShellScriptBin "fusermount" ''exec /run/wrappers/bin/fusermount3 "$@"'')
