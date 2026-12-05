@@ -280,11 +280,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796305591,
-        "narHash": "sha256-iQx8mDd56Mf4nXu6MW/iD+3qNfPfsC+jISd3e0QL7es=",
+        "lastModified": 1796470769,
+        "narHash": "sha256-+GPhjTDCW4sRrDib4dE7lqYQQ3vYhVxflUd2cuJih6E=",
         "owner": "OngYean",
         "repo": "MacShell-KWin",
-        "rev": "482a01ccf0b24390cae6be8b07019f994e35ac62",
+        "rev": "460796b330cd4b8b00a42d3059083b6f645dae5b",
         "type": "github"
       },
       "original": {
