@@ -5,12 +5,13 @@ let
   shaderCacheVariables = {
     __GL_SHADER_DISK_CACHE_PATH = "${config.home.homeDirectory}/.cache";
     __GL_SHADER_DISK_CACHE_SIZE = 12000000000;
+    __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = 1;
     VKD3D_SHADER_CACHE_PATH = "${config.home.homeDirectory}/.cache";
   };
 in
 {
   # Gather GLCache from all games in one place
-  home.sessionVariables = shaderCacheVariables;
+  systemd.user.sessionVariables = shaderCacheVariables;
 
   programs = {
     mangohud = {
@@ -31,6 +32,7 @@ in
     prismlauncher
 
     discord
+    vesktop
 
     # Custom shell script binaries for Proton games
     # ===========================
@@ -43,10 +45,10 @@ in
     (mkProtonGame {
       name = "umu-genshin";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/Unlocker/unlockfps_nc.exe";
+      protonPkg = pkgs.proton-cachyos-bin_x86_64_v3;
       env = {
         UMU_USE_STEAM = 1;
         PROTON_ENABLE_WAYLAND = 1;
-        PROTON_DXVK_GPLASYNC = 1;
       };
     })
 
@@ -56,7 +58,6 @@ in
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/HoYoPlay/launcher.exe";
       env = {
         UMU_USE_STEAM = 1;
-        PROTON_DXVK_GPLASYNC = 1;
       };
     })
 
@@ -66,7 +67,6 @@ in
       env = {
         UMU_USE_STEAM = 1;
         PROTON_ENABLE_WAYLAND = 1;
-        PROTON_DXVK_GPLASYNC = 1;
       };
     })
 
@@ -76,16 +76,15 @@ in
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/HoYoPlay/launcher.exe";
       env = {
         UMU_USE_STEAM = 1;
-        PROTON_DXVK_GPLASYNC = 1;
       };
     })
 
     (mkProtonGame {
       name = "umu-starrail";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/HoYoPlay/games/Star Rail Games/StarRail.exe";
+      protonPkg = pkgs.dwproton-bin;
       env = {
         PROTON_ENABLE_WAYLAND = 1;
-        PROTON_DXVK_GPLASYNC = 1;
       };
     })
 
@@ -93,39 +92,32 @@ in
       name = "umu-starrail-launcher";
       gameid = "umu-starrail";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/HoYoPlay/launcher.exe";
-      env = {
-        PROTON_DXVK_GPLASYNC = 1;
-      };
+      protonPkg = pkgs.dwproton-bin;
     })
 
     (mkProtonGame {
       name = "umu-nte";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/Neverness To Everness/NTEGlobalLauncher.exe";
+      protonPkg = pkgs.proton-cachyos-bin_x86_64_v3;
       env = {
         PROTON_ENABLE_WAYLAND = 1;
-        PROTON_DXVK_GPLASYNC = 1; # Active when run with DX11
-        VKD3D_CONFIG = "force_static_cbv"; # Active when run with DX12
-      }
-      // shaderCacheVariables;
+      };
     })
 
     (mkProtonGame {
       name = "umu-nte-gamescope";
       gameid = "umu-nte";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/Neverness To Everness/NTEGlobalLauncher.exe";
-      wrapperCmd = "${pkgs.gamemode}/bin/gamemoderun ${pkgs.gamescope}/bin/gamescope -W 1920 -H 1080 -f --mangoapp --force-grab-cursor --";
-      env = {
-        PROTON_DXVK_GPLASYNC = 1; # Active when run with DX11
-        VKD3D_CONFIG = "force_static_cbv"; # Active when run with DX12
-      };
+      wrapperCmd = "${pkgs.gamescope}/bin/gamescope -W 1920 -H 1080 -f --mangoapp --force-grab-cursor --";
+      protonPkg = pkgs.proton-cachyos-bin_x86_64_v3;
     })
 
     (mkProtonGame {
       name = "umu-endfield";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/GRYPHLINK/Launcher.exe";
+      protonPkg = pkgs.proton-cachyos-bin_x86_64_v3;
       env = {
         PROTON_ENABLE_WAYLAND = 1;
-        PROTON_DXVK_GPLASYNC = 1; # Active when run with DX11
       };
     })
 
@@ -133,10 +125,8 @@ in
       name = "umu-endfield-gamescope";
       gameid = "umu-endfield";
       exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/GRYPHLINK/Launcher.exe";
-      wrapperCmd = "${pkgs.gamemode}/bin/gamemoderun ${pkgs.gamescope}/bin/gamescope -W 1920 -H 1080 -f --mangoapp --force-grab-cursor --";
-      env = {
-        PROTON_DXVK_GPLASYNC = 1; # Active when run with DX11
-      };
+      wrapperCmd = "${pkgs.gamescope}/bin/gamescope -W 1920 -H 1080 -f --mangoapp --force-grab-cursor --";
+      protonPkg = pkgs.proton-cachyos-bin_x86_64_v3;
     })
   ];
 
