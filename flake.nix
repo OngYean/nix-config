@@ -46,6 +46,7 @@
       commonModules = [
         ./modules/common
         ./home-modules/common
+        chaotic.nixosModules.default
       ];
     in
     {

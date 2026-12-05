@@ -11,9 +11,6 @@
     ./packages.nix
     ./pipewire.nix
     ./power-management.nix
-
-    # Uncomment this to use chaotic nyx overlay
-    # inputs.chaotic.nixosModules.default
   ];
 
   # Uncomment this to use nix-cachyos-kernel overlay
