@@ -34,6 +34,7 @@
       ../../home-modules/apps/keepassxc.nix
       ../../home-modules/apps/multimedia.nix
       ../../home-modules/apps/neovim.nix
+      ../../home-modules/apps/nextcloud-client.nix
       ../../home-modules/apps/office.nix
       ../../home-modules/apps/zed-editor.nix
     ];
