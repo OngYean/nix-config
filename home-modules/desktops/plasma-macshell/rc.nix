@@ -1,3 +1,5 @@
+{ config, ... }:
+
 {
   programs.plasma = {
     enable = true;
@@ -596,7 +598,7 @@
       kwinrc."Tiling/5d473c46-b5b7-474d-8d76-e6383ff77518/b8b84c9f-6a8a-4b5f-ae67-c8acdbdce087".tiles =
         "{\"layoutDirection\":\"horizontal\",\"tiles\":[{\"width\":0.25},{\"width\":0.5},{\"width\":0.25}]}";
       kwinrc.Wayland."InputMethod".value =
-        "/etc/profiles/per-user/ongyean/share/applications/fcitx5-wayland-launcher.desktop";
+        "${config.home.profileDirectory}/share/applications/fcitx5-wayland-launcher.desktop";
       kwinrc.Wayland."InputMethod".shellExpand = true;
       kwinrc.Xwayland.Scale = 1.25;
       kwinrc."org.kde.kdecoration2".BorderSize = "None";
@@ -612,12 +614,10 @@
       plasma-localerc.Formats.LANG = "en_US.UTF-8";
       plasmanotifyrc."Applications/discord".Seen = true;
       plasmarc.Theme.name = "darkly";
-      plasmarc.Wallpapers.usersWallpapers = "/home/ongyean/Pictures/Wallpapers/wallhaven-vp5ow3.jpg";
       spectaclerc.Annotations.annotationToolType = 10;
       spectaclerc.General.autoSaveImage = true;
       spectaclerc.General.clipboardGroup = "PostScreenshotCopyImage";
       spectaclerc.GuiConfig.quitAfterSaveCopyExport = true;
-      spectaclerc.ImageSave.lastImageSaveLocation = "file:///home/ongyean/Pictures/Screenshots/Screenshot_20261116_231826.png";
       spectaclerc.ImageSave.translatedScreenshotsFolder = "Screenshots";
       spectaclerc.VideoSave.translatedScreencastsFolder = "Screencasts";
       spectaclerc.ViewerWindow."2 screens: Height" = 570;
