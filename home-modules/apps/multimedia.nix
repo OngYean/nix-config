@@ -20,8 +20,10 @@
   programs.obs-studio.enable = true;
 
   # Set Koko as the default image viewer in MIME
+  # Set VLC as the default video & audio player in MIME
   xdg.mimeApps.defaultApplications = {
     "image/*" = "org.kde.koko.desktop";
     "video/*" = "vlc.desktop";
+    "audio/*" = "vlc.desktop";
   };
 }
