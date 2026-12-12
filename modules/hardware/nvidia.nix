@@ -1,4 +1,4 @@
-{ config, ...}:
+{ config, lib, ...}:
 
 {
   services.xserver.videoDrivers = [ "nvidia" ];
@@ -14,4 +14,5 @@
       NVreg_InitializeSystemMemoryAllocations = 0;
     };
   };
+  boot.initrd.kernelModules = lib.mkIf (!config.hardware.nvidia.prime.offload.enable) [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
 }
