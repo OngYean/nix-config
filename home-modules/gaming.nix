@@ -32,7 +32,6 @@ in
     prismlauncher
 
     discord
-    vesktop
 
     # Custom shell script binaries for Proton games
     # ===========================
