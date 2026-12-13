@@ -2,7 +2,6 @@
 
 {
   imports = [
-    ../inputactions-kwin.nix
     ../kde-file-management.nix
   ];
 

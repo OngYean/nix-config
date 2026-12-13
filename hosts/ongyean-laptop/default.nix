@@ -7,7 +7,7 @@
   imports = [
     ../../modules/ddcutil.nix
     ../../modules/gaming.nix
-    ../../modules/kde-file-management.nix
+    ../../modules/inputactions-kwin.nix
     ../../modules/music-production.nix
     ../../modules/phone-connect.nix
     ../../modules/secure-boot.nix
