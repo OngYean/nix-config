@@ -127,6 +127,15 @@ in
       wrapperCmd = "${pkgs.gamescope}/bin/gamescope -W 1920 -H 1080 -f --mangoapp --force-grab-cursor --";
       protonPkg = pkgs.proton-cachyos-bin_x86_64_v3;
     })
+
+    (mkProtonGame {
+      name = "umu-silverpalace";
+      exePath = "$HOME/Games/umu/$GAMEID/drive_c/Program Files/SilverPalaceLauncherGlobal/Launcher.exe";
+      protonPkg = pkgs.proton-cachyos-bin_x86_64_v3;
+      env = {
+        PROTON_ENABLE_WAYLAND = 1;
+      };
+    })
   ];
 
   xdg.desktopEntries = {
@@ -206,6 +215,16 @@ in
         name = "Launch via gamescope";
         exec = "umu-endfield-gamescope";
         icon = "arknights-endfield";
+      };
+    };
+
+    silver-palace = {
+      name = "Silver Palace";
+      exec = "umu-silverpalace";
+      icon = "silver-palace";
+      categories = [ "Game" ];
+      settings = {
+        StartupWMClass = "steam_app_silverpalace";
       };
     };
   };
