@@ -65,14 +65,8 @@ in
   boot.initrd.luks.devices."nixos".device = "/dev/disk/by-label/nixos";
 
   # Force the boot partition to be found via its label
-  # and mount NFS media directories
-  # as well as Games directory from external SSD, if plugged in
-  fileSystems = (lib.genAttrs [
-    "/home/ongyean/Documents"
-    "/home/ongyean/Music"
-    "/home/ongyean/Pictures"
-    "/home/ongyean/Videos"
-  ] mountFromNFS) // {
+  # and mount Games directory from external SSD, if plugged in
+  fileSystems = {
     "/boot".device = lib.mkForce "/dev/disk/by-label/boot";
     "/home/ongyean/Games" = {
       device = "/dev/disk/by-label/Games";
