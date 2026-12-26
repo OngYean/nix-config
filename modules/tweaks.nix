@@ -86,7 +86,7 @@
   # Custom SCX CPU scheduler
   services.scx-loader = {
     enable = true;
-    config.default_sched = lib.mkDefault "scx_lavd";
+    config.default_sched = lib.mkDefault "scx_bpfland";
   };
 
   # I/O optimizations for / and /home
