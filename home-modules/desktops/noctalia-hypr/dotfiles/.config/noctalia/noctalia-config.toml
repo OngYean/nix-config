@@ -222,6 +222,7 @@ reserve_space = false
 show_dots = true
 show_instance_count = false
 smart_auto_hide = true
+auto_hide_reveal_delay_ms = 100
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
