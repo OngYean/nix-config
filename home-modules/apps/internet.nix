@@ -7,7 +7,9 @@
 
 {
   home.packages = with pkgs; [
-    brave-origin
+    (brave-origin.override {
+      commandLineArgs = "--password-store=gnome-libsecret";
+    })
     (symlinkJoin {
       name = "spotifast-patched";
       paths = [ pkgs.spotifast ];
