@@ -106,6 +106,12 @@ hl.window_rule({
     size = { 1280, 960 },
 })
 hl.window_rule({
+    name = "floating-keepassxc",
+    match = { class = "org.keepassxc.KeePassXC" },
+
+    float = true,
+})
+hl.window_rule({
     name = "floating-noctalia-settings",
     match = { class = "dev.noctalia.Noctalia" },
     
