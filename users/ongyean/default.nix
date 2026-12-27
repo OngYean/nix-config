@@ -3,6 +3,7 @@
 {
   imports = [
     inputs.home-manager.nixosModules.home-manager
+    ../../modules/desktops/hyprland.nix
     ../../modules/desktops/kde-plasma.nix
   ];
 
@@ -21,11 +22,15 @@
   };
 
   programs.zsh.enable = true;
+  environment.systemPackages = with pkgs; [
+    # Add this if keepassxc.nix home module is imported
+    keepassxc
+  ];
 
   home-manager.users.ongyean = {
     imports = [
       # For each user, ONLY enable one config file from desktops dir
-      # ../../home-modules/desktops/noctalia-hypr
+      ../../home-modules/desktops/noctalia-hypr
       ../../home-modules/desktops/plasma-macshell
 
       ../../home-modules/shells/zsh.nix

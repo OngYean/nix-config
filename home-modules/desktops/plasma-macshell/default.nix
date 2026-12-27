@@ -10,10 +10,14 @@ in
 {
   imports = [
     ./rc.nix
-    ./theme.nix
-    ../../wayland.nix
     inputs.macshell-kwin.homeManagerModules.macshell
     inputs.plasma-manager.homeModules.plasma-manager
+  ];
+
+  home.packages = with pkgs; [
+    klassy
+    inputs.kwin-effects-glass.packages.${stdenv.hostPlatform.system}.default
+    kde-rounded-corners
   ];
 
   programs.macshell = {

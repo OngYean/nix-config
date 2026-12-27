@@ -16,19 +16,13 @@ let
 in
 {
   imports = [
-    ./theme.nix
-    ../../uwsm.nix
+    ../../wayland.nix
   ];
 
   programs = {
     noctalia = {
       enable = true;
       systemd.enable = true;
-    };
-
-    antigravity-cli = {
-      enable = true;
-      enableMcpIntegration = true;
     };
 
     alacritty = {
@@ -51,6 +45,7 @@ in
   };
 
   home.packages = with pkgs; [
+    qtengine
     resources
     kdePackages.kcalc
   ];
@@ -84,9 +79,9 @@ in
   };
 
   # Reload Hyprland config
-  home.activation.reloadHyprctl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    $DRY_RUN_CMD ${pkgs.hyprland}/bin/hyprctl reload
-  '';
+  # home.activation.reloadHyprctl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  #   $DRY_RUN_CMD ${pkgs.hyprland}/bin/hyprctl reload
+  # '';
 
   # Global fix for Dolphin being unable to open Neovim
   qt.kde.settings = {
@@ -97,6 +92,11 @@ in
   # Remove stale ksycoca6 cache files
   home.activation.removeKsycoca6 = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     $DRY_RUN_CMD rm -f ${config.home.homeDirectory}/.cache/ksycoca6_en_*
+  '';
+
+  # Noctalia reads custom icons from here
+  home.activation.iconThemeSymlink = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    $DRY_RUN_CMD ln -sf ${pkgs.callPackage ../../../pkgs/mactahoe-icon-theme {}}/share/icons/MacTahoe* ${config.home.homeDirectory}/.local/share/icons/
   '';
 
   # Link dotfiles to the real locations

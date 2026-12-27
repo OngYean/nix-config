@@ -14,6 +14,7 @@
 
     sharedModules = [
       ./input-method.nix
+      ./theme.nix
       ./xdg.nix
     ];
   };

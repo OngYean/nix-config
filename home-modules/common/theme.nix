@@ -1,7 +1,7 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, pkgs, ... }:
 
 let
-  mactahoeGtkTheme = pkgs.callPackage ../../../pkgs/mactahoe-gtk-theme {
+  mactahoeGtkTheme = pkgs.callPackage ../../pkgs/mactahoe-gtk-theme {
     libadwaita = true;
     roundedMaxWindow = true;
     windowRadius = 20;
@@ -13,17 +13,13 @@ in
     gtk.enable = true;
     x11.enable = true;
     name = "MacTahoe-cursors";
-    package = pkgs.callPackage ../../../pkgs/mactahoe-cursors {};
+    package = pkgs.callPackage ../../pkgs/mactahoe-cursors {};
     size = 32;
-    # TODO: Add kcminputrc config
   };
 
   home.packages = with pkgs; [
-    klassy
     darkly
-    inputs.kwin-effects-glass.packages.${stdenv.hostPlatform.system}.default
-    (callPackage ../../../pkgs/custom-icons {})
-    kde-rounded-corners
+    (callPackage ../../pkgs/custom-icons {})
   ];
 
   gtk = {
@@ -42,7 +38,7 @@ in
     };
 
     iconTheme.name = "MacTahoe-dark";
-    iconTheme.package = pkgs.callPackage ../../../pkgs/mactahoe-icon-theme {};
+    iconTheme.package = pkgs.callPackage ../../pkgs/mactahoe-icon-theme {};
 
     font = {
       name = "Inter";
@@ -51,7 +47,21 @@ in
     };
   };
 
+  # Darkly settings
+  xdg.configFile."darklyrc".text = ''
+    [Common]
+    ButtonHeight=1
+    CornerRadius=10
+
+    [Style]
+    TabBarDrawCenteredTabs=true
+  '';
+
+  # Essential for KDE apps to show the correct icon theme
   qt.kde.settings = {
     kdeglobals.Icons.Theme = "MacTahoe-dark";
   };
+
+  # For UWSM sessions, this is required to import session variables properly
+  xdg.configFile."uwsm/env".source = "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
 }
