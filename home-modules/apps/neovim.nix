@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 
 {
   # Neovim to replace vi and vim for better experience
@@ -12,9 +12,14 @@
   };
 
   # Set Neovim as the default text editor in MIME
-  xdg.mimeApps.defaultApplications = {
-    "text/*" = "nvim.desktop";
-    "text/plain" = "nvim.desktop";
-    "application/x-shellscript" = "nvim.desktop";
-  };
+  xdg.mimeApps.defaultApplications = lib.genAttrs [
+    "text/*"
+    "text/plain"
+    "application/x-shellscript"
+    "application/json"
+    "application/toml"
+    "application/yaml"
+    "application/xml"
+    "application/x-zerosize"
+  ] (_: "org.neovim.nvim.desktop");
 }
