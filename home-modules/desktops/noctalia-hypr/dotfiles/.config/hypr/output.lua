@@ -19,6 +19,13 @@ hl.monitor({
     scale    = "1",
 })
 
+-- 2K screen
+hl.monitor({
+    output   = "desc:Dell Inc. AW2726DL 21MTWF4",
+    mode     = "highres highrr",
+    position = "0x0",
+    scale    = "1.25"
+})
 -- External screen (via NVIDIA)
 hl.monitor({
     output   = "HDMI-A-1",
