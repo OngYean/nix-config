@@ -99,6 +99,13 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name = "floating-koko",
+    match = { class = "org.kde.koko" },
+
+    float = true,
+    size = { 1280, 960 },
+})
+hl.window_rule({
     name = "floating-noctalia-settings",
     match = { class = "dev.noctalia.Noctalia" },
     
