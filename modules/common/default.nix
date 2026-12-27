@@ -6,6 +6,7 @@
     ./boot.nix
     ./fonts.nix
     ./git.nix
+    ./keyring.nix
     ./locale.nix
     ./networking.nix
     ./packages.nix

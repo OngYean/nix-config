@@ -515,7 +515,7 @@
       kwalletrc.Wallet."Close When Idle" = false;
       kwalletrc.Wallet."Close on Screensaver" = true;
       kwalletrc.Wallet."Default Wallet" = "kdewallet";
-      kwalletrc.Wallet.Enabled = true;
+      kwalletrc.Wallet.Enabled = false;
       kwalletrc.Wallet."First Use" = false;
       kwalletrc.Wallet."Idle Timeout" = 10;
       kwalletrc.Wallet."Launch Manager" = false;
@@ -523,7 +523,7 @@
       kwalletrc.Wallet."Leave Open" = true;
       kwalletrc.Wallet."Prompt on Open" = false;
       kwalletrc.Wallet."Use One Wallet" = true;
-      kwalletrc."org.freedesktop.secrets".apiEnabled = true;
+      kwalletrc."org.freedesktop.secrets".apiEnabled = false;
       kwinrc.Desktops.Id_1 = "5d473c46-b5b7-474d-8d76-e6383ff77518";
       kwinrc.Desktops.Id_2 = "1e786a63-2885-4ffa-82c1-57731b38f936";
       kwinrc.Desktops.Number = 2;
