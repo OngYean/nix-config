@@ -634,6 +634,11 @@ max_length = 800
 [widget.audio_visualizer]
 mirrored = false
 
+[widget.battery]
+display_mode = "graphic"
+font_scale = 0.95
+scale = 0.95
+
 [widget.brightness]
 show_label = false
 
