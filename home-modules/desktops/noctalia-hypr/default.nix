@@ -13,16 +13,35 @@ let
   dotfilesConfig = ./dotfiles/.config;
   # dotfilesData = ./dotfiles/.local/share;
   mkLinks = (import ../../../utils.nix args).mkLinks;
+  systemdTarget = "wayland-session@hyprland.desktop.target";
 in
 {
   imports = [
     ../../wayland.nix
   ];
 
+  # Custom systemd user service for Noctalia
+  systemd.user.services.noctalia = {
+    Unit = {
+      Description = "Noctalia - A lightweight Wayland shell and bar";
+      Documentation = "https://docs.noctalia.dev/v5/";
+      PartOf = [ systemdTarget ];
+      After = [ systemdTarget ];
+      X-Restart-Triggers = lib.optional (
+        builtins.hasAttr "noctalia/noctalia-config.toml" config.xdg.configFile
+      ) "${config.xdg.configFile."noctalia/noctalia-config.toml".source}";
+    };
+    Service = {
+      ExecStart = lib.getExe config.programs.noctalia.package;
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ systemdTarget ];
+  };
+
   programs = {
     noctalia = {
       enable = true;
-      systemd.enable = true;
+      # systemd.enable = true; # Use custom systemd user service above instead
     };
 
     alacritty = {
@@ -57,6 +76,7 @@ in
     ];
     package = null;
     portalPackage = null;
+    systemd.enable = false;
   };
 
   # Noctalia is Wayland-only, hence set fcitx5 to use Wayland frontend
