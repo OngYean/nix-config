@@ -53,6 +53,7 @@ hl.config({
 
     scrolling = {
         fullscreen_on_one_column = true,
+        follow_min_visible = 0.0,
     },
 })
 
