@@ -13,7 +13,7 @@ hl.monitor({
 -- 2K screen (default screen for desktop, external screen for laptop)
 hl.monitor({
     output   = "desc:Dell Inc. AW2726DL 21MTWF4",
-    mode     = "2560x1440 highrr",
+    mode     = "2560x1440@279.96Hz",
     position = "auto-center-up",
     scale    = "1.25"
 })
